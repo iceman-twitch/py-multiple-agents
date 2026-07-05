@@ -1,0 +1,64 @@
+{
+  "project": "Cavern Escape - collaborative game build",
+  "workspace": "workspace",
+  "_comment": "Each agent picks a backend. Default is the offline 'stub' so the demo runs with no API keys or model downloads. To use a real model, change 'type' to 'openai'/'claude'/'local' and set the referenced API-key env var. A 'shared' key makes several agents reuse one backend instance.",
+  "backends_examples": {
+    "openai": {"type": "openai", "model": "gpt-4o-mini", "api_key_env": "OPENAI_API_KEY", "temperature": 0.7, "shared": "team-llm"},
+    "claude": {"type": "claude", "model": "claude-sonnet-5", "api_key_env": "ANTHROPIC_API_KEY", "temperature": 0.7, "shared": "team-llm"},
+    "local_cpu": {"type": "local", "model_path": "gpt2", "device": "cpu"},
+    "local_gpu_4bit": {"type": "local", "model_path": "mistralai/Mistral-7B-Instruct-v0.2", "device": "cuda", "load_in_4bit": true, "max_tokens": 512, "temperature": 0.7, "shared": "gpu-llm", "_note": "7B instruct model in ~5GB VRAM; 'shared' makes all agents reuse ONE loaded copy so it loads once."},
+    "local_gpu_small": {"type": "local", "model_path": "Qwen/Qwen2.5-1.5B-Instruct", "device": "cuda", "dtype": "float16", "shared": "gpu-llm"}
+  },
+  "agents": [
+    {
+      "name": "Project Manager",
+      "role": "Breaks down work, assigns tasks, tracks progress.",
+      "class": "multi_agent_system.agents.project_manager.ProjectManagerAgent",
+      "backend": {"type": "stub"}
+    },
+    {
+      "name": "Game Designer",
+      "role": "Designs gameplay, story, rules and balance.",
+      "class": "multi_agent_system.agents.game_designer.GameDesignerAgent",
+      "backend": {"type": "stub"}
+    },
+    {
+      "name": "Architect",
+      "role": "High-level system design and technology choices.",
+      "class": "multi_agent_system.agents.architect.ArchitectAgent",
+      "backend": {"type": "stub"}
+    },
+    {
+      "name": "Backend Developer",
+      "role": "Implements game logic, physics and data management.",
+      "class": "multi_agent_system.agents.developer.DeveloperAgent",
+      "backend": {"type": "stub"},
+      "config": {"specialty": "backend"}
+    },
+    {
+      "name": "Frontend Developer",
+      "role": "Handles rendering, user interface and input.",
+      "class": "multi_agent_system.agents.developer.DeveloperAgent",
+      "backend": {"type": "stub"},
+      "config": {"specialty": "frontend"}
+    },
+    {
+      "name": "Sound Designer",
+      "role": "Creates or selects audio assets (stub).",
+      "class": "multi_agent_system.agents.sound_designer.SoundDesignerAgent",
+      "backend": {"type": "stub"}
+    },
+    {
+      "name": "QA Tester",
+      "role": "Writes and runs tests, reports bugs.",
+      "class": "multi_agent_system.agents.qa_tester.QATesterAgent",
+      "backend": {"type": "stub"}
+    },
+    {
+      "name": "DevOps",
+      "role": "Manages build, packaging and writes docs.",
+      "class": "multi_agent_system.agents.devops.DevOpsAgent",
+      "backend": {"type": "stub"}
+    }
+  ]
+}

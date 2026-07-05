@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------------------
+# Base framework requirements
+# ---------------------------------------------------------------------------
+# The core framework + the offline demo run on the standard library alone.
+# PyYAML is only needed if you write YAML config/skill files.
+PyYAML>=6.0            # optional: only for YAML configs (skills_config.yaml)
+
+# ---------------------------------------------------------------------------
+# Optional AI backends -- install only the one(s) you actually use.
+# ---------------------------------------------------------------------------
+# openai>=1.0          # OpenAIBackend  (set OPENAI_API_KEY)
+# anthropic>=0.34      # ClaudeBackend  (set ANTHROPIC_API_KEY)
+# transformers>=4.40   # LocalModelBackend (Hugging Face models)
+# torch>=2.0           # LocalModelBackend runtime. For GPU install the CUDA
+#                      # build, e.g.:
+#                      #   pip install torch --index-url https://download.pytorch.org/whl/cu121
+# accelerate>=0.30     # required for device_map="auto" / GPU placement
+# bitsandbytes>=0.43   # 4-bit / 8-bit quantization (GPU only) -- lets a 7B
+#                      # instruct model fit in ~5 GB VRAM. On Windows use a
+#                      # recent wheel (0.43+) which ships CUDA support.
+
+# ---------------------------------------------------------------------------
+# Optional extras for the sample non-game agents
+# ---------------------------------------------------------------------------
+# scikit-learn>=1.3    # DataLearnerAgent (falls back to a stub if absent)
+# pillow>=10.0         # ImageReaderAgent OCR
+# pytesseract>=0.3     # ImageReaderAgent OCR (requires Tesseract installed)

@@ -1,0 +1,29 @@
+# Optional skill catalogue.
+#
+# The framework installs a default skill set (see agents/base_skills.py) on every
+# agent. This file documents those skills and lets you describe extra, custom
+# skills you might wire up. It is illustrative: the demo does not require it, but
+# Orchestrator.load_config() can read YAML too.
+
+skills:
+  read_file:
+    description: Read a file from the shared workspace.
+    signature: read_file(agent, relative) -> str
+  write_file:
+    description: Write a file to the shared workspace.
+    signature: write_file(agent, relative, content) -> str
+  list_files:
+    description: List files present in the workspace.
+    signature: list_files(agent, subdir=".") -> list[str]
+  append_log:
+    description: Append a line to a log file.
+    signature: append_log(agent, relative, line) -> str
+  record_decision:
+    description: Record a decision in shared project state.
+    signature: record_decision(agent, key, value) -> None
+
+# Example of declaring a domain-specific skill for a custom agent type.
+custom_skills_example:
+  train:
+    description: Train a small ML model and return metrics.
+    owner: Data Learning Agent
